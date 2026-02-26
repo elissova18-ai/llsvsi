@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: Социология и Политология | ПолитСоцио</title>
+    
+    <!-- SEO мета-теги -->
+    <meta name="description" content="Пройдите интерактивный тест по социологии и политологии. 15 вопросов с выбором ответа.">
+    
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #2d3b4f 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #0f172a;
+            padding: 40px;
+            border-radius: 32px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            animation: fadeUp 0.6s ease-out;
+        }
+
+        /* Заголовок с прогрессом */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .progress-badge {
+            background: #f8fafc;
+            padding: 10px 20px;
+            border-radius: 40px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .progress-badge i {
+            color: #4f46e5;
+        }
+
+        /* Прогресс-бар */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Вопросы */
+        .questions-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .question-card {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            animation: slideIn 0.4s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .question-card:hover {
+            border-color: #4f46e5;
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0f172a;
+            flex: 1;
+        }
+
+        /* Варианты ответов */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-left: 55px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 18px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+            border-color: #4f46e5;
+            transform: translateX(5px);
+        }
+
+        .option input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #cbd5e1;
+            border-radius: 50%;
+            margin-right: 15px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option input[type="radio"]:checked {
+            border-color: #4f46e5;
+            background: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+
+        .option input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .option-text {
+            font-size: 1rem;
+            color: #334155;
+        }
+
+        /* Кнопки управления */
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(79, 70, 229, 0.5);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        .btn i {
+            font-size: 0.9rem;
+        }
+
+        /* Индикатор обязательных полей */
+        .required-badge {
+            font-size: 0.8rem;
+            color: #ef4444;
+            margin-left: 10px;
+        }
+
+        /* Анимации */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Нумерация анимации для каждого вопроса */
+        .question-card:nth-child(1) { animation-delay: 0.1s; }
+        .question-card:nth-child(2) { animation-delay: 0.15s; }
+        .question-card:nth-child(3) { animation-delay: 0.2s; }
+        .question-card:nth-child(4) { animation-delay: 0.25s; }
+        .question-card:nth-child(5) { animation-delay: 0.3s; }
+        .question-card:nth-child(6) { animation-delay: 0.35s; }
+        .question-card:nth-child(7) { animation-delay: 0.4s; }
+        .question-card:nth-child(8) { animation-delay: 0.45s; }
+        .question-card:nth-child(9) { animation-delay: 0.5s; }
+        .question-card:nth-child(10) { animation-delay: 0.55s; }
+        .question-card:nth-child(11) { animation-delay: 0.6s; }
+        .question-card:nth-child(12) { animation-delay: 0.65s; }
+        .question-card:nth-child(13) { animation-delay: 0.7s; }
+        .question-card:nth-child(14) { animation-delay: 0.75s; }
+        .question-card:nth-child(15) { animation-delay: 0.8s; }
+
+        /* Адаптив */
+        @media (max-width: 640px) {
+            .container {
+                padding: 25px 15px;
+            }
+            
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            .question-header {
+                flex-wrap: wrap;
+            }
+            
+            .options {
+                margin-left: 0;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Темная тема */
+        @media (prefers-color-scheme: dark) {
+            .container {
+                background: rgba(30, 41, 59, 0.95);
+                color: #f1f5f9;
+            }
+            
+            .question-card {
+                background: #1e293b;
+                border-color: #334155;
+            }
+            
+            .question-text {
+                color: #f1f5f9;
+            }
+            
+            .option {
+                background: #0f172a;
+                border-color: #334155;
+            }
+            
+            .option-text {
+                color: #e2e8f0;
+            }
+            
+            .option:hover {
+                background: #1e293b;
+            }
+            
+            .progress-badge {
+                background: #1e293b;
+                border-color: #334155;
+                color: #e2e8f0;
+            }
+            
+            .btn-secondary {
+                background: #1e293b;
+                color: #e2e8f0;
+                border-color: #334155;
+            }
+            
+            .btn-secondary:hover {
+                background: #334155;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка с прогрессом -->
+        <div class="header">
+            <h1>
+                <i class="fas fa-globe" style="margin-right: 10px;"></i>
+                Тест: Общество и власть
+            </h1>
+            <div class="progress-badge">
+                <i class="fas fa-tasks"></i>
+                <span id="answered-count">0</span>/<span id="total-count">15</span> отвечено
+            </div>
+        </div>
+
+        <!-- Прогресс-бар -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+        </div>
+
+        <form action="results.html" method="GET" id="test-form">
+            <div class="questions-container">
+                <!-- Вопрос 1 (новый) -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">1</div>
+                        <div class="question-text">
+                            Как называется процесс усвоения индивидом социальных норм и ценностей?
+                            <span class="required-badge">*</span>
+                        </div>
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q1" value="a" required>
+                            <span class="option-text">Социализация</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="b">
+                            <span class="option-text">Интеграция</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="c">
+                            <span class="option-text">Адаптация</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="d">
+                            <span class="option-text">Модернизация</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 2 -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">2</div>
+                        <div class="question-text">
+                            Какой тип легитимности основан на вере в исключительные качества лидера?
+                            <span class="required-badge">*</span>
+                        </div>
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q2" value="a" required>
+                            <span class="option-text">Традиционная</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="b">
+                            <span class="option-text">Харизматическая</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="c">
+                            <span class="option-text">Легальная (рациональная)</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="d">
+                            <span class="option-text">Теократическая</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 3 -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">3</div>
+                        <div class="question-text">
+                            Кто автор теории «общественного договора»?
+                            <span class="required-badge">*</span>
+                        </div>
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q3" value="a" required>
+                            <span class="option-text">Жан-Жак Руссо</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="b">
+                            <span class="option-text">Карл Маркс</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="c">
+                            <span class="option-text">Макс Вебер</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="d">
+                            <span class="option-text">Эмиль Дюркгейм</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 4 -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">4</div>
+                        <div class="question-text">
+                            Что такое «стратификация» в социологии?
+                            <span class="required-badge">*</span>
+                        </div>
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q4" value="a" required>
+                            <span class="option-text">Иерархическое разделение общества</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="b">
+                            <span class="option-text">Объединение социальных групп</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="c">
+                            <span class="option-text">Миграционные процессы</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="d">
+                            <span class="option-text">Культурный обмен</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 5 -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">5</div>
+                        <div class="question-text">
+                            Какая из этих форм правления является республикой?
+                            <span class="required-badge">*</span>
+                        </div>
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q5" value="a" required>
+                            <span class="option-text">Президентская</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="b">
+                            <span class="option-text">Монархия</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="c">
+                            <span class="option-text">Абсолютизм</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="d">
+                            <span class="option-text">Теократия</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 6 -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">6</div>
+                        <div class="question-text">
+                            Что такое «аномия» по Дюркгейму?
+                            <span class="required-badge">*</span>
+                        </div>
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q6" value="a" required>
+                            <span class="option-text">Состояние безнормативности в обществе</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="b">
+                            <span class="option-text">Социальное равенство</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="c">
+                            <span class="option-text">Политическая стабильность</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="d">
+                            <span class="option-text">Экономический рост</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 7 -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">7</div>
+                        <div class="question-text">
+                            Кто ввел понятие «идеальный тип» в социологию?
+                            <span class="required-badge">*</span>
+                        </div>
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q7" value="a" required>
+                            <span class="option-text">Макс Вебер</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="b">
+                            <span class="option-text">Огюст Конт</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="c">
+                            <span class="option-text">Герберт Спенсер</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="d">
+                            <span class="option-text">Питирим Сорокин</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 8 -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">8</div>
+                        <div class="question-text">
+                            Что такое «политическая элита»?
+                            <span class="required-badge">*</span>
+                        </div>
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q8" value="a" required>
+                            <span class="option-text">Группа, принимающая ключевые политические решения</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="b">
+                            <span class="option-text">Все граждане страны</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="c">
+                            <span class="option-text">Экономически активное население</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="d">
+                            <span class="option-text">Интеллигенция</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 9 -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">9</div>
+                        <div class="question-text">
+                            Какой метод исследования чаще всего используют социологи?
+                            <span class="required-badge">*</span>
+                        </div>
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q9" value="a" required>
+                            <span class="option-text">Опрос (анкетирование)</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q9" value="b">
+                            <span class="option-text">Эксперимент в лаборатории</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q9" value="c">
+                            <span class="option-text">Химический анализ</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q9" value="d">
+                            <span class="option-text">Математическое моделирование</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 10 -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">10</div>
+                        <div class="question-text">
+                            Что такое «гражданское общество»?
+                            <span class="required-badge">*</span>
+                        </div>
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q10" value="a" required>
+                            <span class="option-text">Сфера самопроявления свободных граждан</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q10" value="b">
+                            <span class="option-text">Государственный аппарат</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q10" value="c">
+                            <span class="option-text">Армия и полиция</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q10" value="d">
+                            <span class="option-text">Политические партии</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 11 -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">11</div>
+                        <div class="question-text">
+                            Кто разработал теорию «трёх стадий развития общества»?
+                            <span class="required-badge">*</span>
+                        </div>
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q11" value="a" required>
+                            <span class="option-text">Огюст Конт</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q11" value="b">
+                            <span class="option-text">Карл Маркс</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q11" value="c">
+                            <span class="option-text">Фридрих Энгельс</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q11" value="d">
+                            <span class="option-text">Владимир Ленин</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 12 -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">12</div>
+                        <div class="question-text">
+                            Что такое «меритократия»?
+                            <span class="required-badge">*</span>
+                        </div>
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q12" value="a" required>
+                            <span class="option-text">Власть достойных (заслуг)</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q12" value="b">
+                            <span class="option-text">Власть богатых</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q12" value="c">
+                            <span class="option-text">Власть военных</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q12" value="d">
+                            <span class="option-text">Отсутствие власти</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 13 -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">13</div>
+                        <div class="question-text">
+                            Какой тип политической культуры характеризуется пассивным отношением к политике?
+                            <span class="required-badge">*</span>
+                        </div>
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q13" value="a" required>
+                            <span class="option-text">Патриархальный</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q13" value="b">
+                            <span class="option-text">Активистский</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q13" value="c">
+                            <span class="option-text">Подданнический</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q13" value="d">
+                            <span class="option-text">Демократический</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 14 -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">14</div>
+                        <div class="question-text">
+                            Что изучает конфликтология?
+                            <span class="required-badge">*</span>
+                        </div>
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q14" value="a" required>
+                            <span class="option-text">Природу и динамику социальных конфликтов</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q14" value="b">
+                            <span class="option-text">Экономические кризисы</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q14" value="c">
+                            <span class="option-text">Международные отношения</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q14" value="d">
+                            <span class="option-text">Психологию личности</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 15 -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">15</div>
+                        <div class="question-text">
+                            Кто из мыслителей ввел понятие «пассионарность»?
+                            <span class="required-badge">*</span>
+                        </div>
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q15" value="a" required>
+                            <span class="option-text">Лев Гумилёв</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q15" value="b">
+                            <span class="option-text">Николай Бердяев</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q15" value="c">
+                            <span class="option-text">Иван Ильин</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q15" value="d">
+                            <span class="option-text">Владимир Соловьёв</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кнопки управления -->
+            <div class="actions">
+                <a href="index.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i>
+                    На главную
+                </a>
+                
+                <button type="submit" class="btn btn-primary" id="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    Отправить ответы
+                    <span id="answered-hint" style="font-size: 0.9rem; opacity: 0.9;"></span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Скрипт для подсчета отвеченных вопросов -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('test-form');
+            const radioGroups = {};
+            const totalQuestions = 15;
+            const answeredSpan = document.getElementById('answered-count');
+            const progressBar = document.getElementById('progress-bar');
+            const submitBtn = document.getElementById('submit-btn');
+            const answeredHint = document.getElementById('answered-hint');
+
+            // Собираем все радио-кнопки по группам
+            for (let i = 1; i <= totalQuestions; i++) {
+                const radios = document.getElementsByName(`q${i}`);
+                if (radios.length) {
+                    radioGroups[`q${i}`] = radios;
+                    
+                    // Добавляем обработчик на каждую радио-кнопку
+                    for (let radio of radios) {
+                        radio.addEventListener('change', updateProgress);
+                    }
+                }
+            }
+
+            function updateProgress() {
+                let answered = 0;
+                
+                // Проверяем каждую группу
+                for (let groupName in radioGroups) {
+                    const radios = radioGroups[groupName];
+                    for (let radio of radios) {
+                        if (radio.checked) {
+                            answered++;
+                            break;
+                        }
+                    }
+                }
+
+                // Обновляем UI
+                answeredSpan.textContent = answered;
+                const percent = (answered / totalQuestions) * 100;
+                progressBar.style.width = `${percent}%`;
+                
+                // Подсказка на кнопке
+                if (answered === totalQuestions) {
+                    answeredHint.textContent = '✓ Все вопросы отмечены';
+                    answeredHint.style.color = '#10b981';
+                } else {
+                    answeredHint.textContent = `(${answered}/${totalQuestions})`;
+                    answeredHint.style.color = '';
+                }
+            }
+
+            // Блокировка отправки если не все вопросы отвечены
+            form.addEventListener('submit', function(e) {
+                let allAnswered = true;
+                
+                for (let groupName in radioGroups) {
+                    let groupAnswered = false;
+                    const radios = radioGroups[groupName];
+                    
+                    for (let radio of radios) {
+                        if (radio.checked) {
+                            groupAnswered = true;
+                            break;
+                        }
+                    }
+                    
+                    if (!groupAnswered) {
+                        allAnswered = false;
+                        break;
+                    }
+                }
+
+                if (!allAnswered) {
+                    e.preventDefault();
+                    alert('Пожалуйста, ответьте на все вопросы перед отправкой!');
+                    
+                    // Подсвечиваем первый неотвеченный вопрос
+                    for (let groupName in radioGroups) {
+                        let groupAnswered = false;
+                        const radios = radioGroups[groupName];
+                        
+                        for (let radio of radios) {
+                            if (radio.checked) {
+                                groupAnswered = true;
+                                break;
+                            }
+                        }
+                        
+                        if (!groupAnswered) {
+                            const firstRadio = radios[0];
+                            if (firstRadio) {
+                                const questionCard = firstRadio.closest('.question-card');
+                                if (questionCard) {
+                                    questionCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                    questionCard.style.borderColor = '#ef4444';
+                                    setTimeout(() => {
+                                        questionCard.style.borderColor = '';
+                                    }, 2000);
+                                }
+                            }
+                            break;
+                        }
+                    }
+                }
+            });
+
+            // Первоначальный подсчет
+            updateProgress();
+        });
+    </script>
+</body>
+</html>

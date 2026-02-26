@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Словарь терминов | ПолитСоцио</title>
+    
+    <!-- SEO мета-теги -->
+    <meta name="description" content="Словарь основных терминов по социологии и политологии. Более 20 понятий с подробными определениями.">
+    
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #2d3b4f 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #0f172a;
+            padding: 40px;
+            border-radius: 32px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            animation: fadeUp 0.6s ease-out;
+        }
+
+        /* Заголовок */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h1 i {
+            font-size: 2rem;
+            color: #4f46e5;
+            -webkit-text-fill-color: #4f46e5;
+        }
+
+        /* Поиск */
+        .search-container {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            font-size: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            background: white;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        /* Категории */
+        .categories {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .category-btn i {
+            font-size: 0.8rem;
+        }
+
+        .category-btn:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        .category-btn.active {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Статистика */
+        .stats {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #475569;
+        }
+
+        .stat-item i {
+            color: #4f46e5;
+            font-size: 1.2rem;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: #0f172a;
+            margin-right: 5px;
+        }
+
+        /* Словарь */
+        .dictionary {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .dictionary::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .dictionary::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+
+        .dictionary::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .dictionary::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Термин */
+        .term-card {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            animation: slideIn 0.4s ease-out;
+            display: flex;
+            gap: 15px;
+        }
+
+        .term-card:hover {
+            border-color: #4f46e5;
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.2);
+            transform: translateX(5px);
+        }
+
+        .term-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+
+        .term-content {
+            flex: 1;
+        }
+
+        .term-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .term-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .term-category {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 40px;
+            background: #e2e8f0;
+            color: #475569;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .term-definition {
+            color: #475569;
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .term-example {
+            font-size: 0.95rem;
+            color: #64748b;
+            background: white;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border-left: 3px solid #4f46e5;
+            font-style: italic;
+        }
+
+        .term-example i {
+            color: #4f46e5;
+            margin-right: 8px;
+        }
+
+        /* Нет результатов */
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+            background: #f8fafc;
+            border-radius: 20px;
+            border: 2px dashed #e2e8f0;
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        /* Кнопка возврата */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            text-decoration: none;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+        }
+
+        .back-button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(79, 70, 229, 0.5);
+        }
+
+        .back-button i {
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+        }
+
+        .back-button:hover i {
+            transform: translateX(-5px);
+        }
+
+        /* Анимации */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Адаптив */
+        @media (max-width: 640px) {
+            .container {
+                padding: 25px 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .term-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .stats {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* Темная тема */
+        @media (prefers-color-scheme: dark) {
+            .container {
+                background: rgba(30, 41, 59, 0.95);
+                color: #f1f5f9;
+            }
+            
+            .search-input {
+                background: #1e293b;
+                border-color: #334155;
+                color: #f1f5f9;
+            }
+            
+            .search-input::placeholder {
+                color: #64748b;
+            }
+            
+            .category-btn {
+                background: #1e293b;
+                border-color: #334155;
+                color: #e2e8f0;
+            }
+            
+            .stats {
+                background: #1e293b;
+                border-color: #334155;
+            }
+            
+            .stat-item {
+                color: #cbd5e1;
+            }
+            
+            .stat-value {
+                color: #f1f5f9;
+            }
+            
+            .term-card {
+                background: #1e293b;
+                border-color: #334155;
+            }
+            
+            .term-title {
+                color: #f1f5f9;
+            }
+            
+            .term-definition {
+                color: #cbd5e1;
+            }
+            
+            .term-example {
+                background: #0f172a;
+                color: #94a3b8;
+            }
+            
+            .no-results {
+                background: #1e293b;
+                border-color: #334155;
+                color: #94a3b8;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <div class="header">
+            <h1>
+                <i class="fas fa-book"></i>
+                Словарь терминов
+            </h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <i class="fas fa-book-open"></i>
+                    <span><span class="stat-value" id="term-count">25</span> терминов</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-tags"></i>
+                    <span><span class="stat-value">4</span> категории</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Поиск -->
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" id="searchInput" placeholder="Поиск терминов...">
+        </div>
+
+        <!-- Категории -->
+        <div class="categories" id="categories">
+            <button class="category-btn active" data-category="all">
+                <i class="fas fa-layer-group"></i>
+                Все
+            </button>
+            <button class="category-btn" data-category="sociology">
+                <i class="fas fa-users"></i>
+                Социология
+            </button>
+            <button class="category-btn" data-category="political">
+                <i class="fas fa-landmark"></i>
+                Политология
+            </button>
+            <button class="category-btn" data-category="philosophy">
+                <i class="fas fa-brain"></i>
+                Философия
+            </button>
+            <button class="category-btn" data-category="methods">
+                <i class="fas fa-flask"></i>
+                Методы
+            </button>
+        </div>
+
+        <!-- Словарь -->
+        <div class="dictionary" id="dictionary">
+            <!-- Термины будут загружаться сюда через JavaScript -->
+        </div>
+
+        <!-- Кнопка возврата -->
+        <a href="index.html" class="back-button">
+            <i class="fas fa-arrow-left"></i>
+            На главную
+        </a>
+    </div>
+
+    <script>
+        // База данных терминов
+        const terms = [
+            // Социология
+            {
+                title: 'Социология',
+                definition: 'Наука об обществе как целостной системе, его структуре, функционировании и развитии, социальных институтах, отношениях и общностях.',
+                example: 'Социология изучает, как люди взаимодействуют в группах, почему возникают социальные неравенства и как меняются общественные нормы.',
+                category: 'sociology',
+                icon: 'fa-users'
+            },
+            {
+                title: 'Социализация',
+                definition: 'Процесс усвоения индивидом социальных норм, ценностей, образцов поведения, позволяющих ему функционировать в обществе.',
+                example: 'Первичная социализация происходит в семье, вторичная — в школе, университете, через СМИ.',
+                category: 'sociology',
+                icon: 'fa-child'
+            },
+            {
+                title: 'Стратификация',
+                definition: 'Иерархически организованная структура социального неравенства, система слоёв (страт) в обществе.',
+                example: 'В современном обществе выделяют экономическую, политическую и профессиональную стратификацию.',
+                category: 'sociology',
+                icon: 'fa-layer-group'
+            },
+            {
+                title: 'Социальный институт',
+                definition: 'Устойчивая форма организации совместной деятельности людей, регулируемая нормами, традициями и направленная на удовлетворение потребностей.',
+                example: 'К социальным институтам относятся семья, государство, образование, религия, экономика.',
+                category: 'sociology',
+                icon: 'fa-university'
+            },
+            {
+                title: 'Аномия',
+                definition: 'Состояние общества, при котором старые социальные нормы разрушены, а новые ещё не сформировались, что приводит к дезориентации людей.',
+                example: 'Понятие ввёл Эмиль Дюркгейм для описания кризисных периодов в обществе.',
+                category: 'sociology',
+                icon: 'fa-exclamation-triangle'
+            },
+            
+            // Политология
+            {
+                title: 'Политология',
+                definition: 'Наука о политике, политической власти, политических системах и процессах, управлении обществом и государством.',
+                example: 'Политология изучает, как принимаются политические решения, как формируются партии и проходят выборы.',
+                category: 'political',
+                icon: 'fa-landmark'
+            },
+            {
+                title: 'Демократия',
+                definition: 'Политический режим, при котором народ является источником власти и участвует в управлении государством через выборы и референдумы.',
+                example: 'Основные принципы демократии: разделение властей, свобода слова, многопартийность.',
+                category: 'political',
+                icon: 'fa-vote-yea'
+            },
+            {
+                title: 'Тоталитаризм',
+                definition: 'Политический режим с полным контролем государства над всеми сферами жизни общества, подавлением оппозиции и единой официальной идеологией.',
+                example: 'Примеры тоталитарных режимов: фашистская Германия, СССР при Сталине.',
+                category: 'political',
+                icon: 'fa-skull'
+            },
+            {
+                title: 'Легитимность',
+                definition: 'Признание населением права власти управлять, согласие подчиняться без принуждения.',
+                example: 'Макс Вебер выделял три типа легитимности: традиционную, харизматическую и легальную.',
+                category: 'political',
+                icon: 'fa-check-circle'
+            },
+            {
+                title: 'Гражданское общество',
+                definition: 'Сфера самопроявления свободных граждан и добровольно сформировавшихся организаций, независимая от государства.',
+                example: 'Профсоюзы, НКО, религиозные объединения, независимые СМИ — элементы гражданского общества.',
+                category: 'political',
+                icon: 'fa-handshake'
+            },
+            
+            // Философия
+            {
+                title: 'Общественный договор',
+                definition: 'Теория, согласно которой государство возникло в результате добровольного соглашения людей для обеспечения порядка и защиты прав.',
+                example: 'Разработчики теории: Томас Гоббс, Джон Локк, Жан-Жак Руссо.',
+                category: 'philosophy',
+                icon: 'fa-file-signature'
+            },
+            {
+                title: 'Пассионарность',
+                definition: 'Понятие, введённое Львом Гумилёвым, обозначающее избыток биохимической энергии, порождающий активность и способность к сверхусилиям.',
+                example: 'Пассионарии — люди, совершающие великие открытия, ведущие войны, создающие империи.',
+                category: 'philosophy',
+                icon: 'fa-fire'
+            },
+            {
+                title: 'Идеальный тип',
+                definition: 'Теоретическая конструкция, созданная Максом Вебером для анализа социальных явлений, не существующая в реальности в чистом виде.',
+                example: 'Идеальный тип бюрократии помогает понять реальные бюрократические системы.',
+                category: 'philosophy',
+                icon: 'fa-cube'
+            },
+            
+            // Методы
+            {
+                title: 'Социологический опрос',
+                definition: 'Метод сбора первичной информации путём задавания вопросов репрезентативной группе людей.',
+                example: 'Анкетирование и интервью — основные виды опросов в социологии.',
+                category: 'methods',
+                icon: 'fa-clipboard-list'
+            },
+            {
+                title: 'Контент-анализ',
+                definition: 'Метод качественно-количественного анализа содержания документов, текстов, сообщений СМИ.',
+                example: 'Используется для изучения частоты употребления определённых слов в политических выступлениях.',
+                category: 'methods',
+                icon: 'fa-file-alt'
+            },
+            {
+                title: 'Наблюдение',
+                definition: 'Метод сбора информации путём прямой регистрации событий и поведения людей.',
+                example: 'Включённое наблюдение — когда исследователь становится частью изучаемой группы.',
+                category: 'methods',
+                icon: 'fa-eye'
+            },
+            
+            // Дополнительные термины
+            {
+                title: 'Харизма',
+                definition: 'Особое свойство личности, способность привлекать сторонников, влиять на людей благодаря исключительным качествам.',
+                example: 'Харизматическими лидерами считаются Ленин, Ганди, Кеннеди.',
+                category: 'political',
+                icon: 'fa-star'
+            },
+            {
+                title: 'Меритократия',
+                definition: 'Принцип управления, при котором власть принадлежит наиболее способным и достойным людям независимо от происхождения.',
+                example: 'В меритократии продвижение по службе зависит от личных заслуг, а не от связей.',
+                category: 'political',
+                icon: 'fa-trophy'
+            },
+            {
+                title: 'Конфликтология',
+                definition: 'Наука о закономерностях возникновения, развития и разрешения социальных конфликтов.',
+                example: 'Изучает как межличностные, так и международные конфликты.',
+                category: 'sociology',
+                icon: 'fa-hand-fist'
+            },
+            {
+                title: 'Политическая элита',
+                definition: 'Группа людей, обладающая властью и принимающая ключевые политические решения.',
+                example: 'Политологи изучают, как формируется элита и как происходит её смена.',
+                category: 'political',
+                icon: 'fa-crown'
+            },
+            {
+                title: 'Типы легитимности',
+                definition: 'Классификация Макса Вебера: традиционная (вера в обычаи), харизматическая (вера в лидера), легальная (вера в закон).',
+                example: 'Монархия — пример традиционной легитимности.',
+                category: 'political',
+                icon: 'fa-balance-scale'
+            },
+            {
+                title: 'Социальная мобильность',
+                definition: 'Перемещение индивидов или групп в социальной структуре, изменение их статуса.',
+                example: 'Вертикальная мобильность — повышение в должности, горизонтальная — смена профессии без изменения статуса.',
+                category: 'sociology',
+                icon: 'fa-arrow-up'
+            },
+            {
+                title: 'Политическая система',
+                definition: 'Совокупность государственных и негосударственных институтов, через которые реализуется политическая власть.',
+                example: 'Включает государство, партии, общественные организации, правовые нормы.',
+                category: 'political',
+                icon: 'fa-diagram-project'
+            },
+            {
+                title: 'Политическая культура',
+                definition: 'Система ценностей, убеждений и моделей поведения в сфере политики.',
+                example: 'Типы: патриархальная, подданническая, активистская.',
+                category: 'political',
+                icon: 'fa-flag'
+            },
+            {
+                title: 'Репрезентативность',
+                definition: 'Свойство выборки отражать характеристики генеральной совокупности в социологическом исследовании.',
+                example: 'Репрезентативная выборка позволяет переносить результаты опроса на всё население.',
+                category: 'methods',
+                icon: 'fa-chart-pie'
+            }
+        ];
+
+        // Элементы DOM
+        const dictionaryEl = document.getElementById('dictionary');
+        const searchInput = document.getElementById('searchInput');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const termCountEl = document.getElementById('term-count');
+
+        // Текущие фильтры
+        let currentCategory = 'all';
+        let currentSearch = '';
+
+        // Функция отображения терминов
+        function renderTerms() {
+            // Фильтрация
+            let filteredTerms = terms.filter(term => {
+                // Фильтр по категории
+                if (currentCategory !== 'all' && term.category !== currentCategory) {
+                    return false;
+                }
+                
+                // Фильтр по поиску
+                if (currentSearch) {
+                    const searchLower = currentSearch.toLowerCase();
+                    return term.title.toLowerCase().includes(searchLower) || 
+                           term.definition.toLowerCase().includes(searchLower);
+                }
+                
+                return true;
+            });
+
+            // Обновление счетчика
+            termCountEl.textContent = filteredTerms.length;
+
+            // Отрисовка
+            if (filteredTerms.length === 0) {
+                dictionaryEl.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>Ничего не найдено</h3>
+                        <p>Попробуйте изменить параметры поиска</p>
+                    </div>
+                `;
+            } else {
+                dictionaryEl.innerHTML = filteredTerms.map(term => `
+                    <div class="term-card" data-category="${term.category}">
+                        <div class="term-icon">
+                            <i class="fas ${term.icon}"></i>
+                        </div>
+                        <div class="term-content">
+                            <div class="term-header">
+                                <span class="term-title">${term.title}</span>
+                                <span class="term-category">${getCategoryName(term.category)}</span>
+                            </div>
+                            <div class="term-definition">
+                                ${term.definition}
+                            </div>
+                            <div class="term-example">
+                                <i class="fas fa-quote-right"></i>
+                                ${term.example}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Получение названия категории
+        function getCategoryName(category) {
+            const categories = {
+                'sociology': 'Социология',
+                'political': 'Политология',
+                'philosophy': 'Философия',
+                'methods': 'Методы'
+            };
+            return categories[category] || category;
+        }
+
+        // Обработчики событий
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderTerms();
+        });
+
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Обновление активной кнопки
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Обновление категории
+                currentCategory = btn.dataset.category;
+                renderTerms();
+            });
+        });
+
+        // Начальная отрисовка
+        renderTerms();
+    </script>
+</body>
+</html>
